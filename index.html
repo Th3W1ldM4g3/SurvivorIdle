@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Survival Magic RPG</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Main Menu -->
+  <div id="main-menu" class="screen">
+    <div class="menu-container">
+      <h1 class="game-title">Survival Magic RPG</h1>
+      <div class="menu-buttons">
+        <button class="btn btn-large" id="btn-continue" style="display: none;">Continue Game</button>
+        <button class="btn btn-large" id="btn-new-game">New Game</button>
+        <button class="btn btn-large" id="btn-settings">Settings</button>
+        <button class="btn btn-large" id="btn-main-achievements" style="display: none;">Achievements</button>
+        <button class="btn btn-large" id="btn-main-statistics" style="display: none;">Statistics</button>
+        <button class="btn btn-large" id="btn-cosmetics-shop" style="display: none;">Cosmetics Shop</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Achievements Screen (Main Menu) -->
+  <div id="main-achievements-screen" class="screen hidden">
+    <div class="menu-container">
+      <h1>Achievements</h1>
+      <div id="main-achievements-grid" class="achievements-grid"></div>
+      <div class="menu-buttons">
+        <button class="btn btn-large" id="btn-achievements-back">Back</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Statistics Screen (Main Menu) -->
+  <div id="main-statistics-screen" class="screen hidden">
+    <div class="menu-container">
+      <h1>Statistics</h1>
+      <div id="main-statistics-list" class="statistics-list"></div>
+      <div class="menu-buttons">
+        <button class="btn btn-large" id="btn-statistics-back">Back</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Cosmetics Shop Screen -->
+  <div id="cosmetics-shop-screen" class="screen hidden">
+    <div class="menu-container">
+      <h1>Cosmetics Shop</h1>
+      <div class="small" style="margin-bottom: 16px;">Gold: <span id="cosmetics-gold-display">0</span></div>
+      <div id="cosmetics-shop-grid" class="cosmetics-shop-grid"></div>
+      <div class="menu-buttons">
+        <button class="btn btn-large" id="btn-cosmetics-back">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Screen -->
+  <div id="settings-screen" class="screen hidden">
+    <div class="menu-container">
+      <h1>Settings</h1>
+      <div class="settings-content">
+        <div class="setting-item">
+          <label>Volume: <span id="volume-value">50</span>%</label>
+          <input type="range" id="volume-slider" min="0" max="100" value="50" />
+        </div>
+        <div class="setting-item">
+          <label>
+            <input type="checkbox" id="auto-save-toggle" checked />
+            Auto-save
+          </label>
+        </div>
+        <div class="setting-item">
+          <label>Language / Idioma:</label>
+          <select id="language-select">
+            <option value="en">English</option>
+            <option value="pt-BR">Português (BR)</option>
+          </select>
+        </div>
+      </div>
+      <div class="menu-buttons">
+        <button class="btn btn-large" id="btn-settings-back">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="game-screen" class="screen hidden">
+    <div class="game-container">
+      <!-- Left Panel: Stats and Resources -->
+      <div class="left-panel">
+        <div class="panel">
+          <h1>Survival Magic</h1>
+          
+          <!-- Stats -->
+          <div class="stat-grid">
+            <div class="stat">
+              <div class="small">HP</div>
+              <div id="hp-display" class="big">20 / 20</div>
+            </div>
+            <div class="stat">
+              <div class="small">Level</div>
+              <div id="level-display" class="big">1</div>
+            </div>
+            <div class="stat">
+              <div class="small">Attack</div>
+              <div id="attack-display" class="big">2</div>
+            </div>
+            <div class="stat">
+              <div class="small">Defense</div>
+              <div id="defense-display" class="big">0</div>
+            </div>
+          </div>
+
+          <!-- Resources -->
+          <!-- Resources moved to context: gathering menu, recipes, and inventory -->
+          
+          <!-- Experience and Level Tracking -->
+          <div class="resource-grid">
+            <div class="resource-item">
+              <div class="small">Experience</div>
+              <div id="xp-display" class="big">0 / 10</div>
+            </div>
+          </div>
+
+          <!-- Navigation Buttons -->
+          <div class="nav-buttons">
+            <button class="btn" id="btn-gathering">Gathering</button>
+            <button class="btn" id="btn-magic">Magic</button>
+            <button class="btn" id="btn-crafting">Crafting</button>
+            <button class="btn" id="btn-structures">Structures</button>
+            <button class="btn" id="btn-inventory">Inventory (I)</button>
+            <button class="btn" id="btn-quests">Quests (Q)</button>
+            <button class="btn" id="btn-diary">Diary</button>
+            <button class="btn" id="btn-prestige">Prestige</button>
+            <button class="btn" id="btn-abilities">Abilities</button>
+            <button class="btn" id="btn-combat">Enter Combat (M)</button>
+            <button class="btn" id="btn-save-game">Save</button>
+            <button class="btn" id="btn-menu">Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel: Main Content Area -->
+      <div class="right-panel">
+        <!-- Idle Section -->
+        <div id="idle-section" class="content-section">
+          <!-- Gathering Menu -->
+          <div id="gathering-menu" class="menu-content">
+            <h2>Gathering</h2>
+            <div id="gathering-actions" class="action-list"></div>
+          </div>
+
+          <!-- Magic Menu -->
+          <div id="magic-menu" class="menu-content hidden">
+            <h2>Magic</h2>
+            <div id="magic-actions" class="action-list"></div>
+          </div>
+
+          <!-- Crafting Menu -->
+          <div id="crafting-menu" class="menu-content hidden">
+            <h2>Crafting</h2>
+            <div id="crafting-recipes" class="recipe-list"></div>
+          </div>
+
+          <!-- Structures Menu -->
+          <div id="structures-menu" class="menu-content hidden">
+            <h2>Structures</h2>
+            <div id="structures-options" class="structures-list"></div>
+          </div>
+
+          <!-- Inventory Menu -->
+          <div id="inventory-menu" class="menu-content hidden">
+            <h2>Inventory</h2>
+            <div id="inventory-grid" class="inventory-grid"></div>
+          </div>
+
+          <!-- Quests Menu -->
+          <div id="quests-menu" class="menu-content hidden">
+            <h2>Quests</h2>
+            <div class="quest-tabs">
+              <button class="btn btn-small quest-tab active" data-tab="daily">Daily Quests</button>
+              <button class="btn btn-small quest-tab" data-tab="subquests">Subquests</button>
+            </div>
+            <div id="daily-quests-list" class="quest-list"></div>
+            <div id="subquests-list" class="quest-list hidden"></div>
+          </div>
+
+          <!-- Achievements Menu -->
+          <div id="achievements-menu" class="menu-content hidden">
+            <h2>Achievements</h2>
+            <div id="achievements-grid" class="achievements-grid"></div>
+          </div>
+
+          <!-- Statistics Menu -->
+          <div id="statistics-menu" class="menu-content hidden">
+            <h2>Statistics</h2>
+            <div id="statistics-list" class="statistics-list"></div>
+          </div>
+
+          <!-- Diary Menu -->
+          <div id="diary-menu" class="menu-content hidden">
+            <h2>Diary</h2>
+            <div class="diary-tabs">
+              <button class="btn btn-small diary-tab active" data-tab="enemies">Enemies</button>
+              <button class="btn btn-small diary-tab" data-tab="areas">Areas</button>
+              <button class="btn btn-small diary-tab" data-tab="items">Items</button>
+              <button class="btn btn-small diary-tab" data-tab="bosses">Bosses</button>
+            </div>
+            <div id="diary-content" class="diary-content"></div>
+          </div>
+
+          <!-- Prestige Menu -->
+          <div id="prestige-menu" class="menu-content hidden">
+            <h2>Prestige</h2>
+            <div id="prestige-content" class="prestige-content"></div>
+          </div>
+
+          <!-- Special Abilities Menu -->
+          <div id="abilities-menu" class="menu-content hidden">
+            <h2>Special Abilities</h2>
+            <div id="abilities-list" class="abilities-list"></div>
+          </div>
+
+
+        </div>
+
+        <!-- Area Selection Overlay -->
+        <div id="area-selection-overlay" class="overlay hidden">
+          <div class="overlay-content">
+            <h2>Select Area</h2>
+            <div id="area-list" class="action-list"></div>
+            <button class="btn btn-small" id="btn-cancel-area-selection" style="margin-top: 12px;">Cancel</button>
+          </div>
+        </div>
+
+        <!-- Combat Section -->
+        <div id="combat-section" class="content-section hidden">
+          <div class="combat-container">
+            <div class="combat-header">
+              <div class="area-name" id="area-name">Forest Path</div>
+              <button class="btn btn-small" id="btn-exit-combat">Exit</button>
+            </div>
+            <div class="combat-viewport">
+              <canvas id="game-canvas" width="800" height="400"></canvas>
+              <pre id="ascii-anim" aria-hidden="true"></pre>
+            </div>
+            <div class="combat-stats">
+              <div class="hp-bar-container">
+                <div class="hp-label">Player HP</div>
+                <div class="bar">
+                  <div id="player-hp-bar" class="bar-inner" style="width:100%"></div>
+                </div>
+                <div id="player-hp-text" class="hp-text">20 / 20</div>
+              </div>
+            </div>
+            <div class="combat-controls">
+              <button class="btn" id="btn-pause">Pause (P)</button>
+              <div id="special-abilities-bar" class="abilities-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Log -->
+        <div class="panel log-panel">
+          <div class="log-header">Event Log</div>
+          <div id="event-log" class="log"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+<!-- Load game script -->
+<script src="script.js"></script>
+</html>
